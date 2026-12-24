@@ -134,6 +134,21 @@ dialog.ventana::backdrop { background: rgb(34 53 45 / 0.5); }
 .menu-movil { transform: translateX(100%); visibility: hidden; transition: transform 420ms var(--ease-panel), visibility 0s 420ms; }
 .menu-movil[data-abierto='true'] { transform: none; visibility: visible; transition: transform 420ms var(--ease-panel); }
 
+.p404 { --alto: min(46dvh, 54vw); --tono: var(--color-nieve); position: relative; isolation: isolate; display: flex; min-height: 100dvh; overflow: hidden; background: linear-gradient(to bottom, var(--color-agua), var(--color-champan)); }
+[data-tema='oscuro'] .p404 { --tono: #4f7364; background: linear-gradient(to bottom, var(--color-cazador-osc), var(--color-fondo)); }
+.p404-centro { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.25rem, 3.5dvh, 2.5rem); padding: 5.5rem 0 2rem; }
+.p404-cifra { display: flex; align-items: center; justify-content: center; gap: calc(var(--alto) * 0.03); height: var(--alto); color: var(--tono); }
+.p404-cuatro { flex-shrink: 0; width: calc(var(--alto) * 0.52); height: calc(var(--alto) * 0.94); animation: aparece 700ms var(--ease-salida) both; }
+.p404-cero { flex-shrink: 0; width: calc(var(--alto) * 0.64); height: var(--alto); padding: calc(var(--alto) * 0.085); border-radius: 50%; background: var(--tono); animation: p404-cero 900ms var(--ease-salida) 100ms both; }
+.p404-huella { position: absolute; width: 2.6rem; height: 2.6rem; rotate: var(--giro); background: var(--color-cazador); opacity: 0.22; mask: url('/brand/huella.svg') center / contain no-repeat; animation: aparece 260ms ease var(--d) backwards; }
+[data-tema='oscuro'] .p404-huella { background: var(--color-agua); }
+@keyframes p404-cero { from { opacity: 0; transform: scale(0.94); } }
+@media (min-width: 768px) {
+  .p404 { --alto: min(48dvh, 34vw); }
+  .p404-cuatro { width: calc(var(--alto) * 0.875); }
+  .p404-cero { width: calc(var(--alto) * 0.72); }
+}
+
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 
 @media (prefers-reduced-motion: reduce) {

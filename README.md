@@ -19,6 +19,13 @@ Por ahora los datos se guardan en el navegador (IndexedDB). Cada equipo ve los s
 
 Para conectarlo, sustituye `src/datos/almacen.ts` (leer y guardar). Las reglas de horarios, duplicados y estados están en `src/datos/agenda.ts` y deben repetirse en el servidor.
 
+## Página 404 y mantenimiento
+
+- Cualquier dirección que no exista muestra la 404 (`src/paginas/NoEncontrada.tsx`).
+- Para ver la versión de mantenimiento: `/mantenimiento`.
+- Para cerrar el sitio por mantenimiento: `npm run build:mantenimiento` y publica `dist/`. Todas las páginas públicas muestran el aviso; `/panel` sigue abierto.
+- Para reabrirlo: `npm run build` y vuelve a publicar.
+
 ## Antes de publicar
 
 En **Panel → Ajustes**: WhatsApp, teléfono, correo, dirección, redes y horario.

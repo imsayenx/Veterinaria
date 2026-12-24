@@ -15,7 +15,7 @@ export function Logo({ claro = false, className = '' }: { claro?: boolean; class
   return claro ? img('/brand/logo-negativo.svg') : <>{img('/brand/logo.svg', 'dark:hidden')}{img('/brand/logo-negativo.svg', 'hidden dark:block')}</>
 }
 
-function Encabezado() {
+export function Encabezado() {
   const { pathname } = useLocation()
   const [pegada, setPegada] = useState(false)
   const [abierto, setAbierto] = useState(false)

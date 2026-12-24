@@ -7,7 +7,6 @@ import type { Area } from '../datos/tipos'
 import { Foto, Revelar, Seo, Titular, Vacio } from '../componentes/base'
 import { icono, rutaServicio, TarjetaServicio, useServicios } from '../componentes/servicios'
 import { CierreReserva } from './Inicio'
-import NoEncontrada from './NoEncontrada'
 
 export function Migas({ pasos }: { pasos: [string, string?][] }) {
   return (
@@ -128,7 +127,8 @@ export function Detalle({ area }: { area: Area }) {
   const { ajustes } = useDatos()
   const todos = useServicios(area)
   const s = todos.find((x) => x.slug === slug)
-  if (!s) return listo ? <NoEncontrada /> : <div className="min-h-dvh" />
+  if (!s && listo) throw new Response(null, { status: 404 })
+  if (!s) return <div className="min-h-dvh" />
   const base = area === 'grooming' ? '/grooming' : '/servicios-veterinarios'
   return (
     <>
